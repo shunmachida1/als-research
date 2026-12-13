@@ -1,0 +1,6 @@
+.venv/
+.vscode/
+
+data/
+models/
+training_logs.txt/

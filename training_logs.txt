@@ -1,0 +1,228 @@
+1. 11/19/26
+    Dataset: egemaps
+    Model: SVC(kernel="rbf", probability=True, random_state=42), StandardScaler()
+    Accuracy: 66.9%
+    Recall: 67.1%
+    f1: 65.9%
+    roc_auc: 76.7%
+    
+2. 11/20/26
+    Dataset: egemaps
+    Model: SVC(kernel="rbf", random_state=42), StandardScaler()
+    
+    accuracy: 0.669 ±  0.157
+    Fold scores [0.846 0.769 0.462 0.769 0.5  ]
+    sensitivity: 0.671 ±  0.239
+    Fold scores [0.857 0.667 0.333 1.    0.5  ]
+    specificity: 0.667 ±  0.148
+    Fold scores [0.833 0.857 0.571 0.571 0.5  ]
+    f1: 0.650 ±  0.188
+    Fold scores [0.857 0.727 0.364 0.8   0.5  ]
+    roc_auc: 0.767 ±  0.092
+    Fold scores [0.762 0.786 0.69  0.929 0.667]
+
+3. 11/20/26
+    Dataset = wpd
+    Model: SVC(kernel="rbf", random_state=42), StandardScaler()
+
+    accuracy: 0.624
+    f1: 0.527
+    specifity: 0.629
+    sensitivity: 0.486
+    roc_auc: 0.747
+
+4. 11/20/26
+    Dataset = egemaps
+    Model: SVC(kernel="rbf", random_state=42), StandardScaler()
+    
+    accuracy: 0.669
+    f1: 0.65
+    specifity: 0.717
+    sensitivity: 0.671
+    roc_auc: 0.767
+
+
+5. 11/22/26 - Incorrect Combination, fixed next run
+    Dataset = combined
+    Model: SVC(kernel="rbf", random_state=42), StandardScaler()
+
+    accuracy: 0.624
+    f1: 0.527
+    specifity: 0.629
+    sensitivity: 0.486
+    roc_auc: 0.747
+
+6. 11/22/26
+    accuracy: 0.686
+    f1: 0.694
+    specifity: 0.723
+    sensitivity: 0.738
+    roc_auc: 0.773
+
+----------------------------------------------------------------------------
+--------RERUN OF ALL MODELS WITH CORRECTED EVALUATION - 11/22/26 - ---------
+----------------------------------------------------------------------------
+
+Model: SVC(kernel="rbf", random_state=42), StandardScaler()
+
+7. eGeMAPS
+    accuracy: 0.669
+    f1: 0.65
+    specifity: 0.667
+    sensitivity: 0.671
+    roc_auc: 0.767
+
+    accuracy: 0.669
+    Fold Scores:  [0.846 0.769 0.462 0.769 0.5  ]
+
+    f1: 0.65
+    Fold Scores:  [0.857 0.727 0.364 0.8   0.5  ]
+
+    specifity: 0.667
+    Fold Scores:  [0.833 0.857 0.571 0.571 0.5  ]
+
+    sensitivity: 0.671
+    Fold Scores:  [0.857 0.667 0.333 1.    0.5  ]
+
+    roc_auc: 0.767
+    Fold Scores:  [0.762 0.786 0.69  0.929 0.667]
+
+8. WPD
+    accuracy: 0.624
+    f1: 0.527
+    specifity: 0.771
+    sensitivity: 0.486
+    roc_auc: 0.747
+
+    accuracy: 0.624
+    Fold Scores:  [0.692 0.615 0.769 0.462 0.583]
+
+    f1: 0.527
+    Fold Scores:  [0.6   0.615 0.769 0.364 0.286]
+
+    specifity: 0.771
+    Fold Scores:  [1.    0.571 0.714 0.571 1.   ]
+
+    sensitivity: 0.486
+    Fold Scores:  [0.429 0.667 0.833 0.333 0.167]
+
+    roc_auc: 0.747
+    Fold Scores:  [0.857 0.548 0.857 0.667 0.806]
+
+9. Combined
+    accuracy: 0.686
+    f1: 0.694
+    specifity: 0.638
+    sensitivity: 0.738
+    roc_auc: 0.773
+
+    accuracy: 0.686
+    Fold Scores:  [0.846 0.692 0.615 0.692 0.583]
+
+    f1: 0.694
+    Fold Scores:  [0.857 0.667 0.615 0.714 0.615]
+
+    specifity: 0.638
+    Fold Scores:  [0.833 0.714 0.571 0.571 0.5  ]
+
+    sensitivity: 0.738
+    Fold Scores:  [0.857 0.667 0.667 0.833 0.667]
+
+    roc_auc: 0.773
+    Fold Scores:  [0.786 0.714 0.714 0.929 0.722]
+
+10. Combined with GridSearchCV  -  roc_auc
+    Model: StandardScaler(), SVC(kernel="rbf", random_state=42, C=10, gamma=0.001)
+
+    accuracy: 0.749
+    f1: 0.725
+    specifity: 0.781
+    sensitivity: 0.705
+    roc_auc: 0.831
+
+    accuracy: 0.749
+    Fold Scores:  [0.769 0.769 0.692 0.846 0.667]
+
+    f1: 0.725
+    Fold Scores:  [0.8   0.727 0.6   0.833 0.667]
+
+    specifity: 0.781
+    Fold Scores:  [0.667 0.857 0.857 0.857 0.667]
+
+    sensitivity: 0.705
+    Fold Scores:  [0.857 0.667 0.5   0.833 0.667]
+
+    roc_auc: 0.831
+    Fold Scores:  [0.905 0.738 0.857 0.905 0.75 ]
+
+11. eGeMAPS with GridSearchCV  -  roc_auc
+    Model: StandardScaler(), SVC(kernel="rbf", random_state=42, C=10, gamma=0.001)
+
+    accuracy: 0.686
+    f1: 0.604
+    specifity: 0.814
+    sensitivity: 0.538
+    roc_auc: 0.793
+
+    accuracy: 0.686
+    Fold Scores:  [0.846 0.769 0.615 0.615 0.583]
+
+    f1: 0.604
+    Fold Scores:  [0.857 0.727 0.444 0.444 0.545]
+
+    specifity: 0.814
+    Fold Scores:  [0.833 0.857 0.857 0.857 0.667]
+
+    sensitivity: 0.538
+    Fold Scores:  [0.857 0.667 0.333 0.333 0.5  ]
+
+    roc_auc: 0.793
+    Fold Scores:  [0.833 0.786 0.905 0.69  0.75 ]
+
+12. WPD with GridSearchCV  -  roc_auc
+    Model: StandardScaler(), SVC(kernel="rbf", random_state=42, C=10, gamma=0.001)
+
+    accuracy: 0.579
+    f1: 0.419
+    specifity: 0.829
+    sensitivity: 0.329
+    roc_auc: 0.658
+
+    accuracy: 0.579
+    Fold Scores:  [0.538 0.538 0.615 0.538 0.667]
+
+    f1: 0.419
+    Fold Scores:  [0.25  0.4   0.545 0.4   0.5  ]
+
+    specifity: 0.829
+    Fold Scores:  [1.    0.714 0.714 0.714 1.   ]
+
+    sensitivity: 0.329
+    Fold Scores:  [0.143 0.333 0.5   0.333 0.333]
+
+    roc_auc: 0.658
+    Fold Scores:  [0.762 0.381 0.714 0.738 0.694]
+
+13. WPD with GridSearch optimized specifically for wpd
+    Model: StandardScaler(), SVC(kernel="rbf", random_state=42, C=10, gamma=0.1)
+
+    accuracy: 0.673
+    f1: 0.629
+    specifity: 0.667
+    sensitivity: 0.671
+    roc_auc: 0.756
+
+    accuracy: 0.673
+    Fold Scores:  [0.769 0.692 0.615 0.538 0.75 ]
+
+    f1: 0.629
+    Fold Scores:  [0.8   0.667 0.286 0.625 0.769]
+
+    specifity: 0.667
+    Fold Scores:  [0.667 0.714 1.    0.286 0.667]
+
+    sensitivity: 0.671
+    Fold Scores:  [0.857 0.667 0.167 0.833 0.833]
+
+    roc_auc: 0.756
+    Fold Scores:  [0.762 0.833 0.762 0.643 0.778]
