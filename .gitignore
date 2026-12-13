@@ -3,6 +3,8 @@
 
 data/
 models/
-training_logs.txt/
+
+training_logs.txt
+test.py
 
 .DS_Store
