@@ -30,7 +30,7 @@ def find_recordings(dataset_folder):
             recordings.append(recording)
     return recordings
 
-def group_participants(recordings):
+def group_by_participants(recordings):
     participants = {}
 
     for recording in recordings:
@@ -117,7 +117,7 @@ def save_feature_dataset(dataset, output_file):
 dataset_folder = Path("data/raw/voc_als")
 
 recordings = find_recordings(dataset_folder)
-participants = group_participants(recordings)
+participants = group_by_participants(recordings)
 
 dataset = extract_features(participants)
 
