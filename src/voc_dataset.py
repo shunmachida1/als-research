@@ -1,4 +1,3 @@
-import pandas as pd
 from pathlib import Path
 
 from audio_preprocessing import preprocess_audio, slice_voice_area
@@ -7,8 +6,6 @@ from egemaps_features import extract_egemaps_features, smile
 
 import csv
 
-df = pd.read_excel("data/raw/voc_als/VOC-ALS.xlsx")
-
 def find_recordings(dataset_folder):
     recordings = []
 
@@ -16,14 +13,13 @@ def find_recordings(dataset_folder):
         vowel_folder = dataset_folder / vowel
 
         for file in vowel_folder.glob("*.wav"):
-            filename = file.stem
-
-            participant_id = filename.split("_")[0]
+            participant_id = file.stem.split("_")[0]
 
             if participant_id.startswith("PZ"):
                 diagnosis = "ALS"
-            elif participant_id.startswith("CT"):
+            else:
                 diagnosis = "HC"
+
 
             recording = {
                 "participant_id": participant_id,
@@ -32,36 +28,107 @@ def find_recordings(dataset_folder):
                 "file_path": file
             }
             recordings.append(recording)
+    return recordings
 
 def group_participants(recordings):
     participants = {}
 
     for recording in recordings:
         participant_id = recording["participant_id"]
-        diagnosis = recording["diagnosis"]
+        participant_key = recording["diagnosis"] + "_" + participant_id
 
-        participant_key = diagnosis + "_" + participant_id
-
-        if participant_id not in participants:
-            participants[participant_key] =
-
-
-
-
+        participants.setdefault(participant_key, {
+            "participant_id": participant_id,
+            "diagnosis": recording["diagnosis"],
+            "a": None,
+            "i": None
+        })
 
 
-def recordings(dataset_folder):
-    for vowel in dataset_folder:
-        files = vowel.glob("*.wav")
+        vowel = recording["vowel"]
+        participants[participant_key][vowel] = recording["file_path"] #Takes vowel and puts the file path in
 
-        for file in files:
-            file_name = file.stem
-            audio = preprocess_audio(file)
-            sliced = slice_voice_area(audio)
+    return participants
 
-            participant = {
-                "participant_id": file.stem,
-                "features": sliced
-            }
+def extract_features(participants):
+    dataset = []
+
+    for participant in participants.values():
+        features = []
+
+        for vowel in ["a", "i"]:
+            file_path = participant[vowel] # Takes "a" file from dictionary 
+
+            audio = preprocess_audio(file_path)
+            audio = slice_voice_area(audio)
+
+            egemaps_features = extract_egemaps_features(audio, sample_rate=16000)
+
+            features.extend(egemaps_features)
+
+        for vowel in ["a", "i"]:
+            file_path = participant[vowel]
+
+            audio = preprocess_audio(file_path)
+            audio = slice_voice_area(audio)
+
+            wpd_features = extract_wpd_features(audio)
+
+            features.extend(wpd_features)
+
+        participant_data = {
+            "participant_id": participant["participant_id"],
+            "diagnosis": participant["diagnosis"],
+            "features": features
+        }
+
+        dataset.append(participant_data)
+
+
+    return dataset
+
+def save_feature_dataset(dataset, output_file):
+    output_file = Path(output_file)
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+
+    headers = ["participant_id", "diagnosis"]
+
+    for vowel in ["a", "i"]:
+        for feature_name in smile.feature_names:
+            headers.append(f"{vowel}_egemaps_{feature_name}")
+
+    for vowel in ["a", "i"]:
+        for number in range(1, 33):
+            headers.append(f"{vowel}_wpd_{number:02d}")
+
+    with open(output_file, "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(headers)
+        for participant in dataset:
+            row = [
+                participant["participant_id"],
+                participant["diagnosis"]
+            ]
+
+            row.extend(participant["features"])
+            writer.writerow(row)
+    print(f"Saved dataset to {output_file}")
+
+dataset_folder = Path("data/raw/voc_als")
+
+recordings = find_recordings(dataset_folder)
+participants = group_participants(recordings)
+
+dataset = extract_features(participants)
+
+save_feature_dataset(
+    dataset,
+    "data/processed/voc_als_features.csv"
+)
+
+
+
+
+
             
 
