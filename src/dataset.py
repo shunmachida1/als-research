@@ -5,7 +5,7 @@ from egemaps_features import extract_egemaps_features, smile
 
 import csv
 
-def find_recordings(dataset_folder): #Takes dictionaries and puts them in a list
+def find_minsk_recordings(dataset_folder): #Takes dictionaries and puts them in a list
     recordings = []
 
     for diagnosis in ["ALS", "HC"]: # Diagnosis is ALS or HC
@@ -28,6 +28,34 @@ def find_recordings(dataset_folder): #Takes dictionaries and puts them in a list
             recordings.append(recording)
 
     return recordings
+
+def find_voc_recordings(dataset_folder):
+    recordings = []
+
+    for vowel in ["phonationA", "phonationI"]:
+        vowel_folder = dataset_folder / vowel
+
+        for file in vowel_folder.glob("*.wav"):
+            participant_id = file.stem.split("_")[0]
+
+            if participant_id.startswith("PZ"):
+                diagnosis = "ALS"
+            elif participant_id.startswith("CT"):
+                diagnosis = "HC"
+            else:
+                continue
+
+
+            recording = {
+                "participant_id": participant_id,
+                "diagnosis": diagnosis,
+                "vowel": vowel[-1].lower(), #Takes last letter of vowel, and makes it lowercase
+                "file_path": file
+            }
+            recordings.append(recording)
+    return recordings
+
+
 
 def group_by_participants(recordings): #Attaches files to the vowels in the dictionary
 

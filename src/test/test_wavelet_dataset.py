@@ -4,14 +4,14 @@ from pathlib import Path
 from wavelet_features import normalize_energy, extract_wpd_features
 from audio_preprocessing import preprocess_audio
 
-from minsk_dataset import find_recordings
-from minsk_dataset import group_by_participants
-from minsk_dataset import extract_participant_wpd_features
-from minsk_dataset import save_wpd_dataset
+from dataset import find_minsk_recordings
+from dataset import group_by_participants
+from dataset import extract_participant_wpd_features
+from dataset import save_wpd_dataset
 
 dataset_folder = Path("Minsk2020_ALS_database")
 
-recordings = find_recordings(dataset_folder)
+recordings = find_minsk_recordings(dataset_folder)
 participants = group_by_participants(recordings)
 
 dataset = extract_participant_wpd_features(participants)

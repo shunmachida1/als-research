@@ -1,7 +1,7 @@
 import pandas as pd
 
-wpd_datapath = "data/processed/minsk/wpd_features.csv"  #WPD datapath
-egemaps_datapath = "data/processed/minsk/egemaps_features.csv" #eGeMAPS datapath
+wpd_datapath = "data/processed/voc/wpd_features.csv"  #WPD datapath
+egemaps_datapath = "data/processed/voc/egemaps_features.csv" #eGeMAPS datapath
 
 wpd = pd.read_csv(wpd_datapath)
 egemaps = pd.read_csv(egemaps_datapath)
@@ -22,5 +22,5 @@ combined = egemaps.merge(
     validate="one_to_one"
 )
 
-combined.to_csv("data/processed/minsk/combined_features.csv", index=False)
+combined.to_csv("data/processed/voc/combined_features.csv", index=False)
 print("done")

@@ -92,42 +92,32 @@ def voice_start(audio,frame_length=0.025, target_rate=16000, threshold_db=-26): 
 
     return 0
 
-def voice_end(audio, frame_length=0.025, target_rate=16000, threshold_db=-28):
+def voice_end(audio, frame_length=0.025, target_rate=16000,
+              threshold_db=-28, silence_duration=0.5):
+
     frame = int(frame_length * target_rate)
     num_frames = len(audio) // frame
-    
+
     if num_frames == 0:
-        raise ValueError("recording shorter than one frame")
-    
+        raise ValueError("Audio is too short.")
+
     frames = audio[:num_frames * frame].reshape(num_frames, frame)
-    
     rms = np.sqrt(np.mean(frames ** 2, axis=1))
 
     if rms.max() == 0:
-        raise ValueError("recording is silent brutha")
-    
-    db = 20 * np.log10(rms / rms.max() + 1e-12)
+        raise ValueError("Audio contains no sound.")
 
+    db = 20 * np.log10(rms / rms.max() + 1e-12)
     active = db > threshold_db
 
-    counter = 0
+    start_frame = voice_start(audio, frame_length, target_rate) // frame
+    silence_frames = int(silence_duration / frame_length)
 
-    start_frame = voice_start(audio) // frame #Frame the audio starts
+    for i in range(start_frame, len(active) - silence_frames + 1):
+        if not np.any(active[i:i + silence_frames]):
+            return i * frame
 
-    for i in range(start_frame, len(active)):
-        if not active[i]:
-            counter += 1
-
-        else:
-            counter = 0
-
-        if counter >= 5:
-            return (i-4) * frame # Returns the sample the audio ends    
-        
-    
-    print("audio cuts off at the end, doesn't have trailing silence")
-    return len(audio) #If the audio doesn't end, return the entire length of audio
-
+    return len(audio)
 def slice_voice_area(audio): # Returns the sliced voice area
     frame_start= voice_start(audio) # Sample
     frame_end = voice_end(audio) # Sample

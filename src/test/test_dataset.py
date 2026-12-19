@@ -1,10 +1,10 @@
 from pathlib import Path
-from minsk_dataset import find_recordings, group_by_participants
+from dataset import find_minsk_recordings, group_by_participants
 
 project_folder = Path(__file__).resolve().parent.parent
 dataset_folder = project_folder / "Minsk2020_ALS_database"
 
-recordings = find_recordings(dataset_folder)
+recordings = find_minsk_recordings(dataset_folder)
 participants = group_by_participants(recordings)
 
 als_count = 0

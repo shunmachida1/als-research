@@ -2,29 +2,24 @@ import os
 import pandas as pd
 from pathlib import Path
 
-from minsk_dataset import (
-    find_recordings, 
+from dataset import (
+    find_minsk_recordings, 
+    find_voc_recordings,
     group_by_participants, 
     extract_participant_egemaps_features,
     save_egemaps_dataset
 )
 
-from voc_dataset import (
-    find_recordings, 
-    group_by_participants, 
-    extract_participant_egemaps_features,
-    save_egemaps_dataset
-)
+if __name__ == "__main__":
 
+    dataset_folder = Path("data/raw/voc_als")
 
-dataset_folder = Path("data/raw/Minsk2020_ALS_database")
+    recordings = find_voc_recordings(dataset_folder)
+    participants = group_by_participants(recordings)
 
-recordings = find_recordings(dataset_folder)
-participants = group_by_participants(recordings)
+    dataset = extract_participant_egemaps_features(participants)
 
-dataset = extract_participant_egemaps_features(participants)
-
-save_egemaps_dataset(
-    dataset,
-    "data/processed/minsk/egemaps_features.csv"
-)
+    save_egemaps_dataset(
+        dataset,
+        "data/processed/voc/egemaps_features.csv"
+    )

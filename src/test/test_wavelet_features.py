@@ -4,9 +4,9 @@ from pathlib import Path
 from wavelet_features import normalize_energy, extract_wpd_features
 from audio_preprocessing import preprocess_audio
 
-from minsk_dataset import find_recordings
-from minsk_dataset import group_by_participants
-from minsk_dataset import extract_participant_wpd_features
+from dataset import find_minsk_recordings
+from dataset import group_by_participants
+from dataset import extract_participant_wpd_features
 
 def test_normalize_energy():
     energies = [100, 200, 300, 400]

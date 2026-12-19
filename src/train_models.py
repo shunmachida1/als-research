@@ -8,7 +8,7 @@ from sklearn.svm import SVC
 from sklearn.model_selection import StratifiedKFold, cross_validate
 from sklearn.metrics import confusion_matrix
 
-wpd_datapath = "data/processed/minsk_wpd_features.csv"  #WPD datapath
+wpd_datapath = "data/processed/wpd_features.csv"  #WPD datapath
 egemaps_datapath = "data/processed/minsk_egemaps_features.csv" #eGeMAPS datapath
 combined_datapath = "data/processed/minsk_combined_features.csv" # Combined datapath
 
