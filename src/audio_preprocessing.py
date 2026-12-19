@@ -1,3 +1,4 @@
+
 import soundfile as sf
 import numpy as np
 from scipy.signal import resample_poly
@@ -46,54 +47,34 @@ def preprocess_audio(file_path):
 
     return audio
 
-def voice_start(audio,frame_length=0.025, target_rate=16000, threshold_db=-26): #Find where the audio actually starts
 
-    #Determines how much audio we analyze at a time
-    #16000 * 0.025 = 400; There are 40 slices of 400 frames per second
-    #
-    #audio is split into 40 frames per second
-    #Each frame has 400 audio samples
+def voice_start(audio, frame_length=0.025, target_rate=16000, threshold_db=-20):
+    frame = int(frame_length * target_rate)
+    num_frames = len(audio) // frame
 
-    #Frame 0 = audio[0:400]
-    #Frame 1 = audio[400:800]
-    #Frame 2 = audio[800:1200]
-    #Frame 3 = audio[1200:1600]
-    #...
-    #frames[115]  # audio[46000:46400]
-
-    frame = int(frame_length * target_rate) #Each frame contains 400 samples(values) from audio
-    num_frames = len(audio) // frame #How many slices there are in audio
-    
     if num_frames == 0:
         raise ValueError("recording shorter than one frame")
-    
-    frames = audio[:num_frames * frame].reshape(num_frames, frame)
-    
-    rms = np.sqrt(np.mean(frames ** 2, axis=1)) #Calculate the RMS; One RMS per frame. rms is a list
-    
-    if rms.max() == 0:
-        raise ValueError("recording is silent brutha")
-    
-    db = 20 * np.log10(rms / rms.max() + 1e-12)  #Calculate decibles off of rms, then take the portortions of largest rms
-    # db is a list, which contains one value per frame; 
-    # db = [1, 3, -2, 5, -3]
-    # db[0] = 1 
-    # db[1] = 3
-    
-    #voice = np.where(db > threshold_db)[0] #Returns the indexs of frames that has a decible rating of above the threshold
 
+    frames = audio[:num_frames * frame].reshape(num_frames, frame)
+    rms = np.sqrt(np.mean(frames ** 2, axis=1))
+
+    if rms.max() == 0:
+        raise ValueError("recording is silent")
+
+    db = 20 * np.log10(rms / rms.max() + 1e-12)
     active = db > threshold_db
 
-    for i in range(len(active) - 5): # Only if the db is over the threshold for over 6 frames
-        if np.all(active[i:i+6]):
-            return i * frame #Returns the sample the audio starts
+    required_frames = 12  # 0.3 seconds
+
+    for i in range(len(active) - required_frames + 1):
+        if np.all(active[i:i + required_frames]):
+            return i * frame
 
     print("no sustained sound")
-
     return 0
 
-def voice_end(audio, frame_length=0.025, target_rate=16000,
-              threshold_db=-28, silence_duration=0.5):
+
+def voice_end(audio, frame_length=0.025, target_rate=16000, threshold_db=-20, silence_duration=0.5):
 
     frame = int(frame_length * target_rate)
     num_frames = len(audio) // frame
@@ -110,7 +91,7 @@ def voice_end(audio, frame_length=0.025, target_rate=16000,
     db = 20 * np.log10(rms / rms.max() + 1e-12)
     active = db > threshold_db
 
-    start_frame = voice_start(audio, frame_length, target_rate) // frame
+    start_frame = voice_start(audio, frame_length, target_rate, threshold_db) // frame
     silence_frames = int(silence_duration / frame_length)
 
     for i in range(start_frame, len(active) - silence_frames + 1):
@@ -118,6 +99,7 @@ def voice_end(audio, frame_length=0.025, target_rate=16000,
             return i * frame
 
     return len(audio)
+
 def slice_voice_area(audio): # Returns the sliced voice area
     frame_start= voice_start(audio) # Sample
     frame_end = voice_end(audio) # Sample
@@ -126,4 +108,3 @@ def slice_voice_area(audio): # Returns the sliced voice area
     print("Audio Starts: ", frame_start/16000,"Audio Ends: ", frame_end/16000)
 
     return voice_area
-     

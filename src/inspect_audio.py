@@ -1,42 +1,44 @@
 from pathlib import Path
-import numpy as np
-import matplotlib.pyplot as plt
 
-from audio_preprocessing import preprocess_audio, voice_start, voice_end
-
+from audio_preprocessing import (
+    preprocess_audio,
+    voice_start,
+    voice_end
+)
 
 folder = Path("data/raw/voc_als")
 
-for name in ["PZ056_phonationI.wav"]:
-    file = next(folder.rglob(name))
-    audio = preprocess_audio(file)
+recordings = [
+    "PZ032_phonationI.wav",
+    "PZ043_phonationI.wav",
+    "CT027_phonationI.wav",
+    "CT043_phonationI.wav",
+    "PZ056_phonationI.wav",
+    "PZ032_phonationA.wav",
+    "PZ043_phonationA.wav",
+    "CT027_phonationA.wav",
+    "CT043_phonationA.wav",
+    "PZ056_phonationA.wav"
+]
 
-    # Calculate RMS for each 25 ms frame
-    frame = 400
-    frames = audio[:len(audio) // frame * frame].reshape(-1, frame)
+for name in recordings:
+    matches = list(folder.rglob(name))
 
-    rms = np.sqrt(np.mean(frames ** 2, axis=1))
-    db = 20 * np.log10(rms / rms.max() + 1e-12)
+    if not matches:
+        print(f"\n{name}: FILE NOT FOUND")
+        continue
 
-    # Get current segmentation boundaries
+    audio = preprocess_audio(matches[0])
+
     start = voice_start(audio)
     end = voice_end(audio)
 
-    print(f"\n{name}")
-    print("Start:", start / 16000)
-    print("End:", end / 16000)
-    print("Duration:", len(audio) / 16000)
-    print("Sliced:", (end - start) / 16000)
+    duration = len(audio) / 16000
+    sliced_duration = (end - start) / 16000
 
-    # Plot RMS activity
-    plt.figure(figsize=(12, 4))
-    plt.plot(np.arange(len(db)) * 0.025, db)
-    plt.axhline(-28, linestyle="--", label="Threshold (-28 dB)")
-    plt.axvline(start / 16000, linestyle="--", label="Start")
-    plt.axvline(end / 16000, linestyle="--", label="End")
-    plt.xlabel("Time (seconds)")
-    plt.ylabel("Relative RMS (dB)")
-    plt.title(name)
-    plt.legend()
-    plt.grid()
-    plt.show()
+    print(f"\n{name}")
+    print(f"Start: {start / 16000:.3f}s")
+    print(f"End: {end / 16000:.3f}s")
+    print(f"Original duration: {duration:.3f}s")
+    print(f"Sliced duration: {sliced_duration:.3f}s")
+    print(f"Removed duration: {duration - sliced_duration:.3f}s")

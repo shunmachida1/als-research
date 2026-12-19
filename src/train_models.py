@@ -8,11 +8,11 @@ from sklearn.svm import SVC
 from sklearn.model_selection import StratifiedKFold, cross_validate
 from sklearn.metrics import confusion_matrix
 
-wpd_datapath = "data/processed/wpd_features.csv"  #WPD datapath
-egemaps_datapath = "data/processed/minsk_egemaps_features.csv" #eGeMAPS datapath
-combined_datapath = "data/processed/minsk_combined_features.csv" # Combined datapath
+wpd_datapath = "data/processed/minsk/wpd_features.csv"  #WPD datapath
+egemaps_datapath = "data/processed/minsk/egemaps_features.csv" #eGeMAPS datapath
+combined_datapath = "data/processed/minsk/combined_features.csv" # Combined datapath
 
-df = pd.read_csv(wpd_datapath)
+df = pd.read_csv(combined_datapath)
 
 x = df.drop(columns=["participant_id", "diagnosis"])
 y = df["diagnosis"]
@@ -30,7 +30,7 @@ def specificity(model, x, y):
 cross_validation = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
 model = make_pipeline(
-    StandardScaler(), SVC(kernel="rbf", random_state=42, C=10, gamma=0.1)
+    StandardScaler(), SVC(kernel="rbf", random_state=42, C=10, gamma=0.001)
     )
 
 
@@ -44,7 +44,7 @@ results = cross_validate(
 
 model = model.fit(x, y)
 
-joblib.dump(model, "models/wpd_model.joblib")
+joblib.dump(model, "models/combined_model.joblib")
 
 for metric in scoring:
     metric_scores = results[f"test_{metric}"] # 
@@ -52,8 +52,3 @@ for metric in scoring:
 
 print("")
 
-for metric in scoring:
-    metric_scores = results[f"test_{metric}"] # 
-    print(f"{metric}: {np.round((np.mean(metric_scores)), decimals=3)}")
-    print(f"Fold Scores: ", np.round(metric_scores, decimals=3))
-    print("")

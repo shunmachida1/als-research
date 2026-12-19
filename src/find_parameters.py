@@ -6,9 +6,9 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.model_selection import StratifiedKFold, GridSearchCV
 
-wpd_datapath = "data/processed/minsk_wpd_features.csv"  #WPD datapath
-egemaps_datapath = "data/processed/minsk_egemaps_features.csv" #eGeMAPS datapath
-combined_datapath = "data/processed/minsk_combined_features.csv" #Combined datapath
+wpd_datapath = "data/processed/minsk/wpd_features.csv"  #WPD datapath
+egemaps_datapath = "data/processed/minsk/egemaps_features.csv" #eGeMAPS datapath
+combined_datapath = "data/processed/minsk/combined_features.csv" #Combined datapath
 
 df = pd.read_csv(combined_datapath)
 
