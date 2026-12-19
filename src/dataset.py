@@ -88,7 +88,9 @@ def extract_participant_wpd_features(participants):
         for vowel in ["a", "i"]:
             file_path = participant[vowel]
             audio = preprocess_audio(file_path)
+            print("before slicing")
             audio = slice_voice_area(audio)
+            print("after slicing")
 
             wpd_features = extract_wpd_features(audio)
 
