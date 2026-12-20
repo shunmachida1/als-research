@@ -1,13 +1,13 @@
 import numpy as np
 from pathlib import Path
 
-from wavelet_features import normalize_energy, extract_wpd_features
-from audio_preprocessing import preprocess_audio
+from extraction.wavelet_features import normalize_energy, extract_wpd_features
+from utils.audio_preprocessing import preprocess_audio
 
-from dataset import find_minsk_recordings
-from dataset import group_by_participants
-from dataset import extract_participant_wpd_features
-from dataset import save_wpd_dataset
+from extraction.dataset import find_minsk_recordings
+from extraction.dataset import group_by_participants
+from extraction.dataset import extract_participant_wpd_features
+from extraction.dataset import save_wpd_dataset
 
 dataset_folder = Path("Minsk2020_ALS_database")
 

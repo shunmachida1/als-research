@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from audio_preprocessing import (
+from utils.audio_preprocessing import (
     preprocess_audio,
     voice_start,
     voice_end

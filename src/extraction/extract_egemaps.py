@@ -2,7 +2,7 @@ import os
 import pandas as pd
 from pathlib import Path
 
-from dataset import (
+from extraction.dataset import (
     find_minsk_recordings, 
     find_voc_recordings,
     group_by_participants, 

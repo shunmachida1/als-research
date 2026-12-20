@@ -1,5 +1,5 @@
 from pathlib import Path
-from dataset import find_minsk_recordings, group_by_participants
+from extraction.dataset import find_minsk_recordings, group_by_participants
 
 project_folder = Path(__file__).resolve().parent.parent
 dataset_folder = project_folder / "Minsk2020_ALS_database"

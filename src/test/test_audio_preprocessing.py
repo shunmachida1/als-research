@@ -1,4 +1,4 @@
-from src.audio_preprocessing import slice_voice_area, load_audio, voice_start, preprocess_audio
+from utils.audio_preprocessing import slice_voice_area, load_audio, voice_start, preprocess_audio
 from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
