@@ -3,9 +3,11 @@ import numpy as np
 import joblib
 
 from sklearn.linear_model import LogisticRegression
+from sklearn.svm import SVC
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVC
 from sklearn.model_selection import StratifiedKFold, cross_validate
 from sklearn.metrics import confusion_matrix
 
@@ -13,7 +15,7 @@ wpd_datapath = "data/processed/minsk/wpd_features.csv"  #WPD datapath
 egemaps_datapath = "data/processed/minsk/egemaps_features.csv" #eGeMAPS datapath
 combined_datapath = "data/processed/minsk/combined_features.csv" # Combined datapath
 
-df = pd.read_csv(wpd_datapath)
+df = pd.read_csv(combined_datapath)
 
 x = df.drop(columns=["participant_id", "diagnosis"])
 y = df["diagnosis"]
@@ -38,17 +40,22 @@ regression_model = make_pipeline(
     LogisticRegression(max_iter=1000, C=10, random_state=42)
 )
 
+lda_model = make_pipeline(
+    StandardScaler(),
+    LinearDiscriminantAnalysis(solver="lsqr", shrinkage=0.75)
+)
+
 scoring = {"accuracy": "accuracy", "f1":"f1", "specificity": specificity, "sensitivity": "recall", "roc_auc": "roc_auc"}
 
 results = cross_validate(
-    regression_model, x, y, 
+    lda_model, x, y, 
     cv=cross_validation, 
     scoring=scoring
 )
 
-model = regression_model.fit(x, y)
+model = lda_model.fit(x, y)
 
-joblib.dump(model, "models/regression/wpd_model.joblib")
+joblib.dump(model, "models/lda/combined_model.joblib")
 
 for metric in scoring:
     metric_scores = results[f"test_{metric}"] # 

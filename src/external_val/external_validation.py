@@ -11,7 +11,7 @@ wpd = pd.read_csv("data/processed/voc/balanced/wpd_features.csv")
 egemaps = pd.read_csv("data/processed/voc/balanced/egemaps_features.csv")
 combined = pd.read_csv("data/processed/voc/balanced/combined_features.csv")
 
-model = joblib.load("models/regression/combined_model.joblib")
+model = joblib.load("models/lda/combined_model.joblib")
 
 x = combined.drop(columns = ["participant_id", "diagnosis"])
 y = (combined["diagnosis"]=="ALS").astype(int)
