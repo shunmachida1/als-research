@@ -7,14 +7,14 @@ from sklearn.metrics import (
     roc_auc_score, confusion_matrix
 )
 
-wpd = pd.read_csv("data/processed/voc/wpd_features.csv")
-egemaps = pd.read_csv("data/processed/voc/egemaps_features.csv")
-combined = pd.read_csv("data/processed/voc/combined_features.csv")
+wpd = pd.read_csv("data/processed/voc/balanced/wpd_features.csv")
+egemaps = pd.read_csv("data/processed/voc/balanced/egemaps_features.csv")
+combined = pd.read_csv("data/processed/voc/balanced/combined_features.csv")
 
-model = joblib.load("models/combined_model.joblib")
+model = joblib.load("models/egemaps_model.joblib")
 
-x = combined.drop(columns = ["participant_id", "diagnosis"])
-y = (combined["diagnosis"]=="ALS").astype(int)
+x = egemaps.drop(columns = ["participant_id", "diagnosis"])
+y = (egemaps["diagnosis"]=="ALS").astype(int)
 
 predictions = model.predict(x)
 scores = model.decision_function(x)

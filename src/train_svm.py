@@ -12,12 +12,11 @@ wpd_datapath = "data/processed/minsk/wpd_features.csv"  #WPD datapath
 egemaps_datapath = "data/processed/minsk/egemaps_features.csv" #eGeMAPS datapath
 combined_datapath = "data/processed/minsk/combined_features.csv" # Combined datapath
 
-df = pd.read_csv(combined_datapath)
+df = pd.read_csv(egemaps_datapath)
 
 x = df.drop(columns=["participant_id", "diagnosis"])
 y = df["diagnosis"]
 y = (y=="ALS").astype(int) #ALS becomes 1, HC becomes 0
-
 
 def specificity(model, x, y):
     predictions = model.predict(x)
@@ -44,7 +43,7 @@ results = cross_validate(
 
 model = model.fit(x, y)
 
-joblib.dump(model, "models/combined_model.joblib")
+joblib.dump(model, "models/egemaps_model.joblib")
 
 for metric in scoring:
     metric_scores = results[f"test_{metric}"] # 
