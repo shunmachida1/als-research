@@ -112,9 +112,9 @@ Selected results from the experiments:
 | SVC | Combined | 0.831 |
 | SVC | eGeMAPS | 0.793 |
 | SVC | WPD | 0.756 |
-| Logistic Regression (optimized) | eGeMAPS | 0.840 |
-| Logistic Regression (optimized) | WPD | 0.726 |
-| Logistic Regression (optimized) | Combined | 0.795 |
+| Logistic Regression | eGeMAPS | 0.840 |
+| Logistic Regression | WPD | 0.726 |
+| Logistic Regression | Combined | 0.795 |
 | LDA | eGeMAPS | 0.832 |
 | LDA | WPD | 0.723 |
 | LDA | Combined | 0.786 |
