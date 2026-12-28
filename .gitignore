@@ -1,0 +1,12 @@
+.venv/
+.vscode/
+
+data/
+models/
+archive/
+graphs/
+
+training_logs.txt
+test.py
+
+.DS_Store
