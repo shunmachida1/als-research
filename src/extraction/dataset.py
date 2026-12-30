@@ -1,7 +1,7 @@
 from pathlib import Path
-from utils.audio_preprocessing import preprocess_audio, slice_voice_area
-from extraction.wavelet_features import extract_wpd_features
-from extraction.egemaps_features import extract_egemaps_features, smile
+from src.utils.audio_preprocessing import preprocess_audio, slice_voice_area
+from src.extraction.wavelet_features import extract_wpd_features
+from src.extraction.egemaps_features import extract_egemaps_features, smile
 
 import csv
 

@@ -13,8 +13,8 @@ combined = pd.read_csv("data/processed/voc/balanced/combined_features.csv")
 
 model = joblib.load("models/lda/combined_model.joblib")
 
-x = combined.drop(columns = ["participant_id", "diagnosis"])
-y = (combined["diagnosis"]=="ALS").astype(int)
+x = combined.drop(columns=["participant_id", "diagnosis"])
+y = (combined["diagnosis"] == "ALS").astype(int)
 
 predictions = model.predict(x)
 scores = model.decision_function(x)
@@ -31,6 +31,3 @@ results = {
 
 for metric, score in results.items():
     print(f"{metric}: {score:.3f}")
-
-
-
