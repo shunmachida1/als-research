@@ -4,11 +4,11 @@
 
 ## Overview
 
-This project investigates whether combining Wavelet Packet Decomposition (WPD) and eGeMAPS acoustic features improves cross-dataset generalization in machine-learning-based Amyotrophic Lateral Sclerosis (ALS) speech classification.
+This project investigates whether combining Wavelet Packet Decomposition (WPD) and eGeMAPS acoustic features improves cross-dataset generalization in machine learning based Amyotrophic Lateral Sclerosis (ALS) speech classification.
 
 Speech characteristics can change as ALS affects the muscles responsible for speech production. Machine learning offers a potential approach to identifying acoustic patterns associated with these changes. However, models trained on one dataset may struggle when evaluated on independently collected recordings due to differences in recording conditions, microphones, and dataset characteristics.
 
-This research evaluates three feature representations across multiple classification algorithms using internal validation and independent external validation.
+This research evaluated three feature representations across three classification algorithms using internal validation and independent external validation. The purpose was not to develop a high accuracy classifier; rather, it was to evaluate the generalizability of audio feature representations. 
 
 ## Research Question
 
@@ -206,8 +206,6 @@ als-research/
 ## Reproducibility
 
 The project uses Python-based preprocessing, feature extraction, and machine-learning workflows.
-
-Experimental configurations, evaluation metrics, and model results are documented in the project's training logs.
 
 To reproduce the experiments, the original datasets and required Python dependencies must be obtained and configured locally.
 
